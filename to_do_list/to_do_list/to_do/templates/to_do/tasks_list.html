@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+</head>
+
+<body>
+    <h1>To Do List</h1>
+    <ul>
+        {% for task in tasks %}
+        <li>{{ task.title }} - {%if task.completed %} tache complete {%else%} pas de tâche {%endif%}</li>
+
+        {% empty %}<li>pas de tâche</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'task-create' %}">Créer une nouvelle tâche</a>
+    <hr>
+    <h1>Ma To Do List</h1>
+</body>
+
+</html>

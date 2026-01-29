@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+    .calc-container { width: 300px; margin: 50px auto; background: #333; padding: 20px; border-radius: 10px; }
+    #display { width: 100%; height: 50px; font-size: 24px; text-align: right; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    button { height: 50px; font-size: 18px;  border-radius: 5px;  }
+    .btn-op { background: #ff9500; color: white; }
+    .btn-num { background: gray; }
+    .btn-equal { background: #ff9500; color: white; grid-column: span 2; }
+</style>
+
+<div class="calc-container">
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" id="display" name="expression" 
+       value="{% if termine %}{{ resultat }}{% else %}{{ expression }}{% endif %}" 
+       readonly>
+        
+        <div class="grid">
+            <button type="button" class="btn-num" onclick="add('7')">7</button>
+            <button type="button" class="btn-num" onclick="add('8')">8</button>
+            <button type="button" class="btn-num" onclick="add('9')">9</button>
+            <button type="button" class="btn-op" onclick="add('/')">/</button>
+
+            <button type="button" class="btn-num" onclick="add('4')">4</button>
+            <button type="button" class="btn-num" onclick="add('5')">5</button>
+            <button type="button" class="btn-num" onclick="add('6')">6</button>
+            <button type="button" class="btn-op" onclick="add('*')">*</button>
+
+            <button type="button" class="btn-num" onclick="add('1')">1</button>
+            <button type="button" class="btn-num" onclick="add('2')">2</button>
+            <button type="button" class="btn-num" onclick="add('3')">3</button>
+            <button type="button" class="btn-op" onclick="add('-')">-</button>
+
+            <button type="button" class="btn-num" onclick="add('0')">0</button>
+            <button type="button" style="background:#f44336; color:white;" onclick="clean()">C</button>
+            <button type="submit" class="btn-equal">=</button>
+            <button type="button" class="btn-op" onclick="add('+')">+</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let nouveauCalcul = false;
+
+    function add(v) {
+        let display = document.getElementById('display');
+        // Si un calcul vient de se terminer, on efface l'écran avant d'écrire le nouveau chiffre
+        if (nouveauCalcul) {
+            display.value = '';
+            nouveauCalcul = false;
+        }
+        display.value += v;
+    }
+
+    function clean() {
+        document.getElementById('display').value = '';
+        nouveauCalcul = false;
+    }
+
+    // C'est ici que le "cerveau" de Django parle au JavaScript
+    {% if calcul %}
+    nouveauCalcul = true;
+    {% endif %}
+</script>
+</body>
+</html>
